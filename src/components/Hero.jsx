@@ -15,17 +15,17 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-28 pt-20 sm:px-6">
         <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur">
           <MapPin size={15} className="text-gold" />
-          Private website concept · {COMPANY.locationFocus}
+          {COMPANY.locationFocus} · Private demo
         </div>
 
-        <h1 className="mt-6 max-w-2xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-          Explore Property Examples in{' '}
+        <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+          Property discovery, designed for{' '}
           <span className="text-gold">Yaba, Lagos.</span>
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-          A sample property discovery experience for {COMPANY.name}. The listings and
-          locations shown are illustrative and are not confirmed Resyd properties.
+          See how {COMPANY.name} could present property services and easy enquiries online.
+          These examples are illustrative, not confirmed listings.
         </p>
 
         <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
