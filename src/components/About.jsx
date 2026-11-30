@@ -1,11 +1,4 @@
-import { Star } from 'lucide-react'
 import { COMPANY } from '../data/site'
-
-const STATS = [
-  { value: `${COMPANY.reviewCount}+`, label: 'Reviews' },
-  { value: `${COMPANY.rating}★`, label: 'Rating' },
-  { value: '100%', label: 'Verified Titles' },
-]
 
 export default function About() {
   return (
@@ -14,14 +7,14 @@ export default function About() {
         <div className="relative">
           <img
             src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-            alt="Interior of a home delivered by PlanetView Properties"
+            alt="Illustrative interior image for the Resyd Real Estate website demo"
             loading="lazy"
             className="h-80 w-full rounded-2xl object-cover shadow-xl shadow-navy/10 sm:h-96"
           />
           <div className="absolute -bottom-6 left-6 rounded-xl bg-navy px-5 py-4 text-white shadow-lg">
-            <p className="font-display text-2xl font-bold text-gold">{COMPANY.years}</p>
+            <p className="font-display text-xl font-bold text-gold">Demo focus</p>
             <p className="text-xs font-medium uppercase tracking-wider text-white/70">
-              Years in Port Harcourt
+              {COMPANY.locationFocus}
             </p>
           </div>
         </div>
@@ -29,19 +22,18 @@ export default function About() {
         <div className="pt-6 lg:pt-0">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">About Us</p>
           <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
-            Port Harcourt’s Trusted Property Partner.
+            A clearer way to discover property.
           </h2>
           <span className="mt-4 block h-1 w-16 rounded-full bg-gold" />
 
           <p className="mt-5 leading-relaxed text-slate-600">
-            For over {COMPANY.years} years, PlanetView Properties has helped families and
-            investors buy, sell, and build across Port Harcourt — from the New GRA to
-            Eliozu, Rumuola, Eneka, and Woji.
+            This private concept demonstrates how {COMPANY.name} could present property
+            examples and enquiry options, with Yaba as the sample location focus.
           </p>
           <p className="mt-4 leading-relaxed text-slate-600">
-            Every land we list comes with verified titles, and every project we take on is
-            managed end to end — from purchase and architectural design to construction and
-            handover. No surprises, just honest work.
+            The listings, imagery, and nearby area examples are illustrative only. Replace
+            them with Resyd-confirmed inventory, service information, and contact details
+            before publishing.
           </p>
 
           <a
@@ -51,18 +43,13 @@ export default function About() {
             Learn More
           </a>
 
-          <div className="mt-9 flex divide-x divide-slate-200 border-t border-slate-200 pt-6">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="pr-6 first:pl-0 sm:pr-10">
-                <p className="font-display text-2xl font-bold text-gold sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-slate-500">
-                  {stat.label === 'Rating' && <Star size={12} className="fill-gold text-gold" />}
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+          <div className="mt-9 border-t border-slate-200 pt-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Sample location focus
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-navy">
+              Yaba, Lagos, Nigeria
+            </p>
           </div>
         </div>
       </div>

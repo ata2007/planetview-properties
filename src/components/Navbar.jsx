@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Menu, Phone, X } from 'lucide-react'
-import { COMPANY, NAV_LINKS } from '../data/site'
+import { ArrowDown, Menu, X } from 'lucide-react'
+import { NAV_LINKS } from '../data/site'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -21,11 +21,8 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between pl-4 pr-20 sm:pl-6 sm:pr-20">
         <a href="#home" className="leading-none">
-          <span className="font-display text-2xl font-bold tracking-tight">
-            Planet<span className="text-gold">View</span>
-          </span>
-          <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.35em] text-white/50">
-            Properties
+          <span className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+            Resyd<span className="text-gold"> Real Estate</span>
           </span>
         </a>
 
@@ -43,11 +40,11 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href={COMPANY.phoneTel}
+            href="#contact"
             className="hidden items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-bold text-navy transition hover:bg-gold-soft sm:inline-flex"
           >
-            <Phone size={16} strokeWidth={2.5} />
-            Call Now
+            Enquire
+            <ArrowDown size={16} strokeWidth={2.5} />
           </a>
           <button
             type="button"
@@ -75,11 +72,12 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href={COMPANY.phoneTel}
+              href="#contact"
+              onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-bold text-navy"
             >
-              <Phone size={16} strokeWidth={2.5} />
-              Call Now — {COMPANY.phoneDisplay}
+              Enquiry information
+              <ArrowDown size={16} strokeWidth={2.5} />
             </a>
           </div>
         </div>

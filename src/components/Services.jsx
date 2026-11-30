@@ -1,7 +1,7 @@
-import { Building2, HardHat, Home, PencilRuler } from 'lucide-react'
+import { Building2, Home, KeyRound, MessagesSquare } from 'lucide-react'
 import { SERVICES } from '../data/site'
 
-const ICONS = { Building2, PencilRuler, HardHat, Home }
+const ICONS = { Building2, KeyRound, MessagesSquare, Home }
 
 export default function Services() {
   return (
@@ -13,7 +13,7 @@ export default function Services() {
         </h2>
         <span className="mt-4 block h-1 w-16 rounded-full bg-gold" />
         <p className="mt-4 text-slate-600">
-          One team for the whole journey — from finding the right land to handing over the keys.
+          Example service categories shown for this concept. Confirm Resyd’s actual services before launch.
         </p>
       </div>
 

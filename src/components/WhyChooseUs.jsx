@@ -8,12 +8,12 @@ export default function WhyChooseUs() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">The Difference</p>
           <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-            Why Choose Planet<span className="text-gold">View</span>.
+            A simpler property search.
           </h2>
           <span className="mt-4 block h-1 w-16 rounded-full bg-gold" />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">
-            Buying land or building in Port Harcourt is a big decision. Here is why clients
-            keep choosing us — and referring their family.
+            This demo shows how visitors could explore property examples and find a clear route
+            to enquire. Resyd-specific details can be added when confirmed.
           </p>
         </div>
 

@@ -1,14 +1,7 @@
 import { Search } from 'lucide-react'
+import { DEMO_AREAS, PROPERTIES } from '../data/site'
 
-const LOCATIONS = ['New GRA', 'Eliozu', 'Rumuola', 'Eneka', 'Woji']
-const TYPES = ['Land', 'House', 'Duplex', 'Apartment']
-const BUDGETS = [
-  'Any budget',
-  'Under ₦10,000,000',
-  '₦10,000,000 – ₦30,000,000',
-  '₦30,000,000 – ₦60,000,000',
-  'Above ₦60,000,000',
-]
+const TYPES = [...new Set(PROPERTIES.map((property) => property.type))]
 
 function Field({ label, children }) {
   return (
@@ -24,31 +17,35 @@ function Field({ label, children }) {
 const selectClass =
   'w-full appearance-none rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-navy transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30'
 
-export default function SearchBar() {
+export default function SearchBar({ onSearch }) {
+  function handleSubmit(event) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    onSearch({
+      location: formData.get('location'),
+      type: formData.get('type'),
+    })
+  }
+
   return (
     <section aria-label="Property search" className="relative z-20 mx-auto -mt-16 w-full max-w-5xl px-4 sm:px-6">
       <form
-        onSubmit={(e) => e.preventDefault()}
-        className="grid gap-4 rounded-2xl bg-white p-4 shadow-xl shadow-navy/10 ring-1 ring-slate-100 sm:grid-cols-2 sm:p-5 lg:grid-cols-4"
+        onSubmit={handleSubmit}
+        className="grid gap-4 rounded-2xl bg-white p-4 shadow-xl shadow-navy/10 ring-1 ring-slate-100 sm:grid-cols-2 sm:p-5 lg:grid-cols-3"
       >
         <Field label="Location">
-          <select className={selectClass} defaultValue="New GRA" aria-label="Location">
-            {LOCATIONS.map((loc) => (
+          <select className={selectClass} name="location" defaultValue="All areas" aria-label="Demo property area">
+            <option>All areas</option>
+            {DEMO_AREAS.map((loc) => (
               <option key={loc}>{loc}</option>
             ))}
           </select>
         </Field>
         <Field label="Property Type">
-          <select className={selectClass} defaultValue="House" aria-label="Property type">
+          <select className={selectClass} name="type" defaultValue="All types" aria-label="Property type">
+            <option>All types</option>
             {TYPES.map((t) => (
               <option key={t}>{t}</option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Budget">
-          <select className={selectClass} defaultValue="Any budget" aria-label="Budget">
-            {BUDGETS.map((b) => (
-              <option key={b}>{b}</option>
             ))}
           </select>
         </Field>

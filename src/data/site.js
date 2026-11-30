@@ -1,19 +1,20 @@
 export const COMPANY = {
-  name: 'PlanetView',
-  phoneDisplay: '0902 630 0009',
-  phoneTel: 'tel:+2349026300009',
-  whatsapp: 'https://wa.me/2349026300009',
-  whatsappMsg: (text) =>
-    `https://wa.me/2349026300009?text=${encodeURIComponent(text)}`,
-  address: '64A Tombia Extension, New GRA, Port Harcourt 500272',
-  rating: '4.6',
-  reviewCount: 14,
-  years: '5+',
+  name: 'Resyd Real Estate',
+  locationFocus: 'Yaba, Lagos, Nigeria',
+  whatsappNumber: '',
+}
+
+export function getWhatsAppUrl(message = '') {
+  const number = COMPANY.whatsappNumber.replace(/\D/g, '')
+  if (!number) return null
+
+  const query = message ? `?text=${encodeURIComponent(message)}` : ''
+  return `https://wa.me/${number}${query}`
 }
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Properties', href: '#properties' },
+  { label: 'Demo Properties', href: '#properties' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
@@ -21,107 +22,77 @@ export const NAV_LINKS = [
 
 export const PROPERTIES = [
   {
-    id: 1,
-    title: '4-Bedroom Duplex',
-    price: '₦45,000,000',
-    location: 'New GRA, Port Harcourt',
-    beds: 4,
-    baths: 5,
-    size: '450 sqm',
-    tag: 'Featured',
+    id: 'yaba-apartment',
+    title: 'Apartment Listing Example',
+    type: 'Apartment',
+    location: 'Yaba',
+    tag: 'Demo property',
+    description: 'Illustrative property content. No real listing or availability is implied.',
     image:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
   },
   {
-    id: 2,
-    title: '3-Bedroom Bungalow',
-    price: '₦28,500,000',
-    location: 'Eliozu, Port Harcourt',
-    beds: 3,
-    baths: 3,
-    size: '320 sqm',
-    tag: 'New Listing',
+    id: 'surulere-house',
+    title: 'Residential Home Example',
+    type: 'House',
+    location: 'Surulere',
+    tag: 'Demo property',
+    description: 'Illustrative property content. No real listing or availability is implied.',
     image:
       'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80',
   },
   {
-    id: 3,
-    title: 'Prime Land Plot',
-    price: '₦18,000,000',
-    location: 'Rumuola, Port Harcourt',
-    beds: null,
-    baths: null,
-    size: '600 sqm',
-    tag: 'Verified Title',
+    id: 'ebute-metta-land',
+    title: 'Land Search Example',
+    type: 'Land',
+    location: 'Ebute Metta',
+    tag: 'Demo property',
+    description: 'Illustrative property content. No real listing or availability is implied.',
     image:
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',
   },
 ]
 
+export const DEMO_AREAS = ['Yaba', 'Surulere', 'Ebute Metta']
+
 export const SERVICES = [
   {
     icon: 'Building2',
-    title: 'Project Management',
-    description:
-      'We oversee your project from kickoff to handover — on time and on budget.',
+    title: 'Property Sales',
+    description: 'Present residential sale opportunities with clear details and enquiry prompts.',
   },
   {
-    icon: 'PencilRuler',
-    title: 'Architectural Design',
-    description:
-      'Practical, beautiful designs tailored to how Port Harcourt families live.',
+    icon: 'KeyRound',
+    title: 'Property Rentals',
+    description: 'Help visitors browse rental examples and understand how to ask about a home.',
   },
   {
-    icon: 'HardHat',
-    title: 'Building & Construction',
-    description:
-      'Quality construction by vetted builders, supervised at every stage.',
+    icon: 'MessagesSquare',
+    title: 'Buyer & Tenant Enquiries',
+    description: 'Give prospective buyers and renters a clear route to get in touch.',
   },
   {
     icon: 'Home',
-    title: 'Lands & Houses for Sale',
-    description:
-      'Verified lands and homes across Port Harcourt’s best locations.',
+    title: 'Property Management',
+    description: 'Show how property management information could be presented on the site.',
   },
 ]
 
 export const WHY_US = [
   {
-    title: 'Verified Land Titles',
-    description: 'Every plot is checked at the land registry before we list it.',
+    title: 'Browse by area',
+    description: 'Explore sample property cards organized around selected Lagos areas.',
   },
   {
-    title: 'Transparent Pricing',
-    description: 'No hidden fees. The price we quote is the price you pay.',
+    title: 'Compare property types',
+    description: 'Filter the illustrative examples by property category.',
   },
   {
-    title: 'End-to-End Service',
-    description: 'From land purchase to design, construction, and handover.',
+    title: 'Clear next steps',
+    description: 'Property cards lead visitors to an enquiry section for the selected example.',
   },
   {
-    title: 'Local Port Harcourt Expertise',
-    description:
-      'We know New GRA, Eliozu, Rumuola, Eneka, and Woji street by street.',
-  },
-]
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      'I bought my plot in Eneka through PlanetView and the title documents were verified before I paid a kobo. Smoothest land purchase I’ve had in PH.',
-    name: 'Chinedu O.',
-    area: 'Eneka',
-  },
-  {
-    quote:
-      'They managed the construction of my duplex in New GRA from foundation to finishing. Every stage was supervised and the final work was excellent.',
-    name: 'Mrs. Ada E.',
-    area: 'New GRA',
-  },
-  {
-    quote:
-      'Honest pricing, quick responses on WhatsApp, and they genuinely know the Port Harcourt market. I recommend them to everyone I know.',
-    name: 'Samuel B.',
-    area: 'Rumuola',
+    title: 'Client-ready content',
+    description: 'Swap demo copy for Resyd-confirmed listings, services, and contact details.',
   },
 ]

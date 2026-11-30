@@ -1,12 +1,14 @@
-import { useState } from 'react'
-import { Clock, MapPin, Phone, Send } from 'lucide-react'
-import { COMPANY } from '../data/site'
+import { MessageCircle, Send } from 'lucide-react'
+import { COMPANY, getWhatsAppUrl } from '../data/site'
 
 const inputClass =
   'w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-navy transition placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30'
 
-export default function Contact() {
-  const [sent, setSent] = useState(false)
+export default function Contact({ selectedProperty }) {
+  const enquiryMessage = selectedProperty
+    ? `I'm viewing the demo example "${selectedProperty.title}" in ${selectedProperty.location}, Lagos. I'd like to learn about ${COMPANY.name}'s services.`
+    : ''
+  const whatsappUrl = getWhatsAppUrl(enquiryMessage)
 
   return (
     <section id="contact" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
@@ -18,60 +20,48 @@ export default function Contact() {
           </h2>
           <span className="mt-4 block h-1 w-16 rounded-full bg-gold" />
           <p className="mt-5 max-w-md leading-relaxed text-slate-600">
-            Call, WhatsApp, or visit our office — we usually respond within minutes during
-            working hours.
+            This private concept is not connected to Resyd’s enquiry channels. Verified contact
+            details are needed before visitors can send a real enquiry.
           </p>
 
-          <ul className="mt-8 space-y-4 text-sm">
-            <li>
-              <a
-                href={COMPANY.phoneTel}
-                className="flex items-center gap-3 font-semibold text-navy transition hover:text-gold"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 text-gold">
-                  <Phone size={17} />
-                </span>
-                {COMPANY.phoneDisplay} (Call / WhatsApp)
-              </a>
-            </li>
-            <li className="flex items-center gap-3 text-slate-600">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 text-gold">
-                <MapPin size={17} />
-              </span>
-              {COMPANY.address}
-            </li>
-            <li className="flex items-center gap-3 text-slate-600">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/10 text-gold">
-                <Clock size={17} />
-              </span>
-              Mon – Sat, 8:00am – 6:00pm
-            </li>
-          </ul>
-
-          <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-slate-200">
-            <iframe
-              title="PlanetView Properties office location — 64A Tombia Extension, New GRA, Port Harcourt"
-              src="https://www.google.com/maps?q=64A%20Tombia%20Extension%2C%20New%20GRA%2C%20Port%20Harcourt%2C%20Rivers%20State%2C%20Nigeria&z=15&output=embed"
-              className="h-64 w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="mt-8 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+            <p className="font-display font-semibold text-navy">{COMPANY.locationFocus}</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Sample location focus only — this does not represent a Resyd office or confirmed
+              service area.
+            </p>
           </div>
+          {whatsappUrl ? (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-bold text-white transition hover:brightness-95"
+            >
+              <MessageCircle size={17} />
+              Enquire on WhatsApp
+            </a>
+          ) : (
+            <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+              WhatsApp enquiries are disabled until Resyd provides a verified number.
+            </p>
+          )}
         </div>
 
         <div className="rounded-2xl bg-white p-6 shadow-md shadow-navy/5 ring-1 ring-slate-100 sm:p-8">
           <h3 className="font-display text-xl font-bold text-navy">Send Us a Message</h3>
           <p className="mt-1 text-sm text-slate-500">
-            Tell us what you’re looking for — a plot, a home, or a build.
+            Enquiry form preview · submissions are not sent or stored.
           </p>
+          {selectedProperty && (
+            <p className="mt-4 rounded-lg bg-gold/10 px-4 py-3 text-sm text-navy">
+              Selected demo example: <strong>{selectedProperty.title}</strong> · {selectedProperty.location}
+            </p>
+          )}
 
           <form
             className="mt-6 space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault()
-              setSent(true)
-            }}
+            onSubmit={(e) => e.preventDefault()}
           >
             <div>
               <label htmlFor="name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy/50">
@@ -83,7 +73,7 @@ export default function Contact() {
               <label htmlFor="phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy/50">
                 Phone
               </label>
-              <input id="phone" name="phone" type="tel" required placeholder="e.g. 0902 630 0009" className={inputClass} />
+              <input id="phone" name="phone" type="tel" required placeholder="Your phone number" className={inputClass} />
             </div>
             <div>
               <label htmlFor="message" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy/50">
@@ -94,25 +84,23 @@ export default function Contact() {
                 name="message"
                 rows={4}
                 required
-                placeholder="I’m looking for a 3-bedroom duplex in New GRA…"
+                placeholder="Tell us what kind of property you are looking for…"
+                defaultValue={enquiryMessage}
+                key={selectedProperty?.id || 'general-enquiry'}
                 className={`${inputClass} resize-none`}
               />
             </div>
             <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy transition hover:bg-gold-soft focus:outline-none focus:ring-2 focus:ring-gold/40"
+              type="button"
+              disabled
+              className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-slate-200 px-6 py-3 text-sm font-bold text-slate-500"
             >
               <Send size={16} />
-              Send Message
+              Enquiries not connected
             </button>
-            {sent && (
-              <p className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700 ring-1 ring-green-200">
-                Demo only — this form doesn’t send.{' '}
-                <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-                  WhatsApp us instead →
-                </a>
-              </p>
-            )}
+            <p className="text-xs leading-relaxed text-slate-500">
+              Enable this form only after Resyd supplies a verified destination for enquiries.
+            </p>
           </form>
         </div>
       </div>

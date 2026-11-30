@@ -1,10 +1,13 @@
 import { MessageCircle } from 'lucide-react'
-import { COMPANY } from '../data/site'
+import { getWhatsAppUrl } from '../data/site'
 
 export default function WhatsAppButton() {
+  const whatsappUrl = getWhatsAppUrl()
+  if (!whatsappUrl) return null
+
   return (
     <a
-      href={COMPANY.whatsapp}
+      href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
